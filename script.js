@@ -101,32 +101,47 @@ if (scrollTopBtn) {
 }
 
 // Marquee Infinite Scroll with dynamic speed
+const marqueeContainer = document.querySelector('.marquee-container');
 const marqueeTrack = document.querySelector('.marquee-track');
-if (marqueeTrack) {
-    let currentX = 0;
+if (marqueeContainer && marqueeTrack) {
+    const firstCard = marqueeTrack.querySelector('.work-card');
+    const cardWidth = firstCard ? firstCard.offsetWidth : 400;
+    const resetPoint = (marqueeTrack.scrollWidth + 30) / 2;
+
+    // Center the duplicate "Live Stream Thumbnails" card so both sides are filled
+    let currentX = (marqueeContainer.clientWidth / 2) - (resetPoint + cardWidth / 2);
+    if (currentX <= -resetPoint) currentX += resetPoint;
+    if (currentX > 0) currentX -= resetPoint;
+    marqueeTrack.style.transform = `translateX(${currentX}px)`;
+
     // Lower baseline speed
     let defaultSpeed = 0.5;
     let hoverSpeed = 0.15; // Slow down significantly, but don't stop
-    let speed = defaultSpeed; 
+    let speed = defaultSpeed;
+    let marqueeStarted = false;
 
     marqueeTrack.addEventListener('mouseenter', () => speed = hoverSpeed);
     marqueeTrack.addEventListener('mouseleave', () => speed = defaultSpeed);
 
     function animateMarquee() {
         currentX -= speed;
-        // The reset point is the width of half the items + the gap
-        // Since there are 12 items and 11 gaps, we add 1 gap (30px) to scrollWidth to get the exact halfway distance
-        const resetPoint = (marqueeTrack.scrollWidth + 30) / 2;
-        
         if (Math.abs(currentX) >= resetPoint) {
             currentX = 0;
         }
         marqueeTrack.style.transform = `translateX(${currentX}px)`;
         requestAnimationFrame(animateMarquee);
     }
-    
-    // Start animation
-    animateMarquee();
+
+    // Start scrolling only when the user first reaches the Works section
+    const marqueeObserver = new IntersectionObserver((entries) => {
+        if (!marqueeStarted && entries.some(entry => entry.isIntersecting)) {
+            marqueeStarted = true;
+            marqueeObserver.disconnect();
+            requestAnimationFrame(animateMarquee);
+        }
+    }, { threshold: 0.1 });
+
+    marqueeObserver.observe(marqueeContainer);
 }
 
 // Custom Cursor Logic
