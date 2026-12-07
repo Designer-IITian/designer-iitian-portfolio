@@ -1493,19 +1493,19 @@ section {
         justify-content: center;
         align-items: center;
         width: 100%;
-        overflow: visible;
+        overflow: hidden;
     }
 
     .hero-profile-vid {
         display: block;
         margin: 0 auto;
-        width: 100%;
+        width: 155%;
         max-width: none;
         height: auto;
-        max-height: 560px;
-        transform: none;
-        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent), linear-gradient(to bottom, transparent, black 5%, black 88%, transparent);
-        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent), linear-gradient(to bottom, transparent, black 5%, black 88%, transparent);
+        max-height: none;
+        transform: translateX(-16%);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 92%, transparent), linear-gradient(to bottom, transparent, black 5%, black 88%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 18%, black 92%, transparent), linear-gradient(to bottom, transparent, black 5%, black 88%, transparent);
     }
 
     .about-vid,
