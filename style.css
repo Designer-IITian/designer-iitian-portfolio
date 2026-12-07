@@ -21,6 +21,8 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100%;
 }
 
 body {
@@ -29,6 +31,11 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
+    max-width: 100%;
+}
+
+img, video {
+    max-width: 100%;
 }
 
 section {
@@ -1201,4 +1208,431 @@ section {
 .author-role {
     font-size: 12px;
     color: var(--text-secondary);
+}
+
+/* =========================================
+   HAMBURGER & MOBILE NAVIGATION
+   ========================================= */
+
+.hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(198, 162, 101, 0.4);
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1002;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger-btn.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu-cta {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS (1024px, 768px, 480px, 375px)
+   ========================================= */
+
+@media (hover: none), (pointer: coarse) {
+    .custom-cursor {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 28px;
+    }
+
+    .nav-links {
+        gap: 24px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: auto;
+        padding: 48px 0 32px;
+        gap: 32px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-title {
+        font-size: 56px;
+    }
+
+    .hero-subtitle {
+        font-size: 24px;
+    }
+
+    .hero-visuals {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero-profile-vid {
+        position: relative;
+        right: auto;
+        top: auto;
+        height: auto;
+        max-height: 460px;
+        width: 100%;
+        max-width: 460px;
+    }
+
+    .belief-section {
+        align-items: flex-start;
+        text-align: left;
+        padding: 60px 0 80px;
+    }
+
+    .about-vid {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        margin: 0 auto 24px;
+    }
+
+    .intro-popup {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin: 0 0 24px;
+        width: fit-content;
+    }
+
+    .intro-popup::before {
+        display: none;
+    }
+
+    .belief-title {
+        font-size: 42px;
+        margin: 0 0 24px 0;
+        max-width: 100%;
+    }
+
+    .belief-text {
+        margin: 0 0 36px 0;
+        max-width: 100%;
+    }
+
+    .stats-grid {
+        margin: 0 0 32px 0;
+        text-align: left;
+        gap: 24px;
+    }
+
+    .cta-inner {
+        flex-direction: column !important;
+    }
+
+    .cta-vid {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        margin: 24px auto 0;
+        order: 2;
+    }
+
+    .floor-shadow {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .cta-text-block {
+        padding: 60px 20px 20px;
+        order: 1;
+    }
+
+    .contact-section-detailed {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 80px 0;
+    }
+
+    .contact-left {
+        max-width: 100%;
+    }
+
+    .contact-vid {
+        margin-left: 0;
+        margin-top: 24px;
+        max-width: 380px;
+    }
+
+    .footer-links {
+        gap: 56px;
+        margin-right: 0;
+    }
+
+    .footer-watermark {
+        font-size: 110px;
+        bottom: -24px;
+    }
+
+    .back-arrow-btn {
+        position: static;
+        margin: 24px 0 0;
+        min-height: 44px;
+    }
+
+    .project-hero {
+        padding: 48px 0 40px;
+    }
+
+    .project-hero .hero-title {
+        font-size: clamp(36px, 7vw, 72px) !important;
+    }
+
+    .project-details-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .navbar {
+        padding: 16px 0;
+        flex-wrap: wrap;
+    }
+
+    .navbar > .btn-outline {
+        display: none;
+    }
+
+    .hamburger-btn {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+        padding: 18px 0 10px;
+        margin-top: 14px;
+        border-top: 1px solid var(--border-dark);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 12px 4px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+    }
+
+    .nav-link.active::after {
+        display: none;
+    }
+
+    .mobile-menu-cta {
+        display: inline-flex;
+        width: 100%;
+        margin-top: 8px;
+        min-height: 48px;
+    }
+
+    .hero {
+        padding: 36px 0 24px;
+    }
+
+    .hero-title {
+        font-size: 44px;
+        letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+        font-size: 20px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        margin-bottom: 32px;
+    }
+
+    .hero-actions,
+    .contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .btn {
+        min-height: 48px;
+        padding: 14px 24px;
+        text-align: center;
+    }
+
+    .belief-title {
+        font-size: 34px;
+    }
+
+    .belief-text {
+        font-size: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .stat-number {
+        font-size: 40px;
+    }
+
+    .contact-heading {
+        font-size: 36px;
+    }
+
+    .marquee-track .work-card {
+        width: 300px;
+    }
+
+    .work-title {
+        font-size: 22px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .client-info-box {
+        padding: 24px;
+    }
+
+    .project-details-section {
+        padding: 48px 0;
+    }
+
+    .project-gallery {
+        padding: 24px 0 56px;
+    }
+
+    .footer {
+        padding: 56px 0 0;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 40px;
+        margin-bottom: 48px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .footer-link {
+        min-height: 36px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 24px 0;
+    }
+
+    .footer-watermark {
+        font-size: 58px;
+        bottom: -14px;
+    }
+
+    .scroll-top-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-title {
+        font-size: 38px;
+    }
+
+    .belief-title {
+        font-size: 29px;
+    }
+
+    .contact-heading {
+        font-size: 30px;
+    }
+
+    .marquee-track .work-card {
+        width: 268px;
+    }
+
+    .intro-popup {
+        padding: 12px 16px;
+        gap: 16px;
+        font-size: 14px;
+    }
+
+    .cta-text-block {
+        padding: 40px 8px 16px;
+    }
+
+    .footer-watermark {
+        font-size: 44px;
+        bottom: -10px;
+    }
 }

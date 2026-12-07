@@ -219,3 +219,31 @@ if (contactForm) {
         });
     });
 }
+
+// Mobile Hamburger Menu Toggle
+const hamburgerBtn = document.querySelector('.hamburger-btn');
+const navLinksContainer = document.querySelector('.nav-links');
+
+if (hamburgerBtn && navLinksContainer) {
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = navLinksContainer.classList.toggle('open');
+        hamburgerBtn.classList.toggle('open', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinksContainer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinksContainer.classList.remove('open');
+            hamburgerBtn.classList.remove('open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinksContainer.classList.contains('open')) {
+            navLinksContainer.classList.remove('open');
+            hamburgerBtn.classList.remove('open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
