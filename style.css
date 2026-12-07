@@ -1488,6 +1488,30 @@ section {
         padding: 36px 0 24px;
     }
 
+    .hero-visuals {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .hero-profile-vid {
+        margin: 0 auto;
+        max-width: 520px;
+        max-height: 520px;
+        transform: scale(1.12);
+        transform-origin: center center;
+    }
+
+    .about-vid,
+    .contact-vid {
+        display: none;
+    }
+
+    .intro-popup {
+        margin: 0 auto 24px;
+    }
+
     .hero-title {
         font-size: 44px;
         letter-spacing: -1px;
@@ -1524,12 +1548,20 @@ section {
     }
 
     .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        text-align: center;
     }
 
     .stat-number {
-        font-size: 40px;
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .stat-label {
+        font-size: 9.5px;
+        letter-spacing: 0.5px;
+        line-height: 1.3;
     }
 
     .contact-heading {
@@ -1625,6 +1657,14 @@ section {
         padding: 12px 16px;
         gap: 16px;
         font-size: 14px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .stat-label {
+        font-size: 8.5px;
     }
 
     .cta-text-block {
